@@ -1,0 +1,38 @@
+import pandas as pd
+from sklearn.preprocessing import LabelEncoder
+
+from google.colab import files
+uploaded = files.upload()
+
+# خذ اسم الملف المرفوع
+file_name = list(uploaded.keys())[0]
+df = pd.read_csv(file_name)
+
+
+print("=== Original Data ===")
+print(df.head())
+print(df.info())
+
+df_label = df.copy()
+le = LabelEncoder()
+df_label["city_encoded"] = le.fit_transform(df_label["city"])
+
+print("\n=== Label Encoded ===")
+print(df_label[["city", "city_encoded"]].head())
+
+df_onehot = pd.get_dummies(df, columns=["city"])
+
+print("\n=== One-Hot Encoded ===")
+print(df_onehot.head())
+
+print("\n=== Shape Comparison ===")
+print("Original:", df.shape)
+print("Label Encoded:", df_label.shape)
+print("One-Hot Encoded:", df_onehot.shape)
+
+print("\n=== Label Encoding Value Counts ===")
+print(df_label["city_encoded"].value_counts())
+
+print("\n=== One-Hot Encoding Column Sums ===")
+print(df_onehot.filter(like="city_").sum())
+
